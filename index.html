@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kedi Dansı Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: playful, but exact like a dance teacher's count sheet
+   IDEA a belly-dance coin belt: every count of the dance is one gold coin
+   PICTURE live practice stage: a dancer figure that takes each pose on the count, with the big count numeral
+   COLOUR white ground, pomegranate red stage field, coin gold, Iznik turquoise and plum for phrase labels
+   TYPE Baloo 2 display + Nunito text (both carry ğ ş ı İ)
+   LAYOUT laptop: title row, red stage (figure | count, cue, controls), coin belt; phone: title, figure, count, controls, belt */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150a10);--ink:light-dark(#24111b,#f6ebee);--mut:light-dark(#6b5360,#c4abb6);--red:light-dark(#b0102c,#7a0b21);--red2:light-dark(#8e0b23,#5a0717);--gold:light-dark(#d99800,#f0b52a);--tq:light-dark(#0b7c84,#3cbcc1);--plum:light-dark(#6b2a7a,#c58ad6);--pan:light-dark(#fbf1f3,#22121a);--line:light-dark(#efdce1,#3b2430);--acc:light-dark(#b0102c,#ff8fa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+a{color:var(--tq);font-weight:700}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 40px;align-items:end;padding-bottom:22px}
+.lede{margin:10px 0 0;max-width:60ch;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.meta span,.meta a{border:1.5px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.meta a{text-decoration:none;border-color:var(--tq)}
+.formula{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip{border-radius:12px;padding:8px 10px 9px;color:#fff}
+.chip b{display:block;font:800 26px/1 "Baloo 2",sans-serif}
+.chip span{font-size:13px;line-height:1.25;display:block;margin-top:4px}
+.gA{background:#e2a106;color:#2a1a00}.gB{background:#b0102c;color:#fff}.gB2{background:#8e0b23;color:#fff}.gC{background:#0b7c84;color:#fff}.gF{background:#6b2a7a;color:#fff}
+.mirror{grid-column:1/-1;margin:0;background:var(--pan);border-radius:12px;padding:10px 14px;font-size:15px}
+.stage{background:var(--red);color:#fff}
+.sg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px 40px;align-items:center}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.where{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:800;font-size:15px;opacity:.9}
+.countrow{display:flex;align-items:center;gap:18px;margin-top:6px}
+.cnt{font:800 clamp(76px,11vw,128px)/.85 "Baloo 2",sans-serif;color:var(--gold);min-width:1.1ch;font-variant-numeric:tabular-nums}
+.countrow h2{color:#fff}
+.face{display:inline-block;margin-top:8px;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.cue{font-size:clamp(18px,2vw,21px);font-weight:700;margin:16px 0 4px;min-height:2.6em}
+.next{margin:0;font-size:15px;opacity:.85}
+.ctrls{display:flex;gap:10px;margin-top:18px;align-items:center}
+.ctrls button{border:0;border-radius:99px;cursor:pointer;min-height:48px}
+.play{background:#fff;color:var(--red);font-weight:800;font-size:18px;padding:0 30px;min-width:150px}
+.play:hover{background:#ffe9b0}
+.ic{background:rgba(255,255,255,.16);color:#fff;width:48px;font-size:24px;font-weight:800}
+.ic:hover{background:rgba(255,255,255,.28)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:16px;align-items:center}
+.seg{display:flex;background:rgba(0,0,0,.18);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:#fff;border-radius:99px;padding:0 14px;min-height:40px;cursor:pointer;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1a00}
+.sel{display:flex;gap:8px;align-items:center;font-weight:700}
+.sel select{font-size:16px;min-height:40px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#2a0a14;max-width:100%}
+.chk{display:flex;gap:6px;align-items:center;font-weight:700;cursor:pointer;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.keys{font-size:13px;opacity:.75;margin:12px 0 0}
+.belt{display:grid;gap:12px 40px;margin-top:28px}
+@media(min-width:1000px){.belt{grid-template-rows:repeat(3,auto);grid-auto-flow:column}}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center}
+.rl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.rl b{font:800 20px/1 "Baloo 2",sans-serif;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
+.rl small{display:block;font-size:13px;opacity:.75}
+.coins{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:440px}
+.coin{aspect-ratio:1;max-width:48px;width:100%;border-radius:50%;border:0;cursor:pointer;font-weight:800;font-size:15px;color:#4a3000;background:radial-gradient(circle at 35% 30%,#ffe7a0,#f0b52a 55%,#b37d00);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .15s}
+.coin:hover{transform:translateY(-2px)}
+.coin.on{background:#fff;color:var(--red);transform:scale(1.14);box-shadow:0 0 0 3px var(--gold)}
+.coin.out{opacity:.45}
+.dz .lb{fill:none;stroke:currentColor;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.dz .tr{stroke:currentColor;stroke-width:28;stroke-linecap:round}
+.dz .sh{stroke:currentColor;stroke-width:13;stroke-linecap:round}
+.dz .nk{stroke:currentColor;stroke-width:10}
+.dz .hd{fill:currentColor}
+.dz .fc{fill:var(--fc)}
+.dz .sm{fill:none;stroke:var(--fc);stroke-width:2.4;stroke-linecap:round}
+.dz .cn{fill:var(--gold);stroke:var(--fc);stroke-width:1}
+.dz .fl{fill:var(--flr)}
+.dz .ar{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;marker-end:url(#ah)}
+.stage .dz{color:#fff;--fc:var(--red);--flr:rgba(255,255,255,.15)}
+.mini .dz{color:var(--ink);--fc:var(--bg);--flr:var(--line)}
+.sec h2{margin-bottom:6px}
+.sub{margin:0 0 22px;color:var(--mut);max-width:70ch}
+.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.mv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1.5px solid var(--line)}
+.mini{background:var(--pan);border-radius:14px;height:136px}
+.mini svg{width:100%;height:100%;display:block}
+.mv p{margin:6px 0 0}
+.mv .wh{font-size:14px;color:var(--mut);font-weight:700;margin-top:2px}
+.mv .warn{font-size:15px}
+.mv .warn b{color:var(--acc)}
+.go{margin-top:10px;border:1.5px solid var(--acc);background:none;color:var(--acc);border-radius:99px;padding:0 14px;min-height:40px;font-weight:800;cursor:pointer}
+.go:hover{background:var(--acc);color:var(--bg)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.blk{background:var(--pan);border-radius:14px;padding:16px 18px}
+.blk h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.blk h3 small{font:700 14px Nunito,sans-serif;color:var(--mut)}
+.blk ol{list-style:none;margin:10px 0 0;padding:0}
+.blk li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:3px 0;font-size:15px}
+.blk li b{font:800 17px/1.3 "Baloo 2",sans-serif;color:var(--acc)}
+.blk .same{margin:10px 0 0;font-weight:700}
+.tag{display:inline-block;border-radius:8px;padding:0 8px;font:800 16px/1.5 "Baloo 2",sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
+.plan{list-style:none;margin:0;padding:0;counter-reset:p}
+.plan li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1.5px solid var(--line)}
+.plan input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
+.plan label{cursor:pointer}
+.plan li.done label{color:var(--mut);text-decoration:line-through}
+.side p{margin:10px 0 0}
+.note{background:var(--pan);border-radius:14px;padding:14px 18px;margin-top:18px;font-size:15px}
+footer{font-size:14px;color:var(--mut);padding-top:0}
+@media(max-width:900px){.moves,.two{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}.sheet{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.cue{min-height:0}.ctrls .play{flex:1}}
+@media(max-width:520px){.coins{grid-template-columns:repeat(4,minmax(0,1fr));max-width:240px}.coin{max-width:52px}.mv{grid-template-columns:88px minmax(0,1fr)}.mini{height:112px}}
+@media(prefers-reduced-motion:reduce){.coin{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0b52a"/></marker></defs></svg>
+
+<header class="band wrap head">
+  <div>
+    <h1>Kedi Dansı Rehberi</h1>
+    <p class="lede">Dans eden kediler videosundaki ortadaki beyaz kedinin 24 saniyelik dansı: insan bedenine uyarlandı, sayım sayım ayrıldı. Sahnede Başlat'a bas, figürle birlikte say ve tekrar et.</p>
+    <p class="meta"><span>24 saniye</span><span>≈120 BPM, her sayım yarım saniye</span><span>6 × 8'lik</span><a href="https://www.instagram.com/p/DglCckwuORz/">Orijinal video ↗</a></p>
+  </div>
+  <div class="formula" aria-label="Ezber formülü: A, B, A, B üssü, C, Final">
+    <div class="chip gA"><b>A</b><span>kaktüs kollar, dön, arkada salla</span></div>
+    <div class="chip gB"><b>B</b><span>öne dön, fırlat, uzan, el yuvarla</span></div>
+    <div class="chip gA"><b>A</b><span>aynısı</span></div>
+    <div class="chip gB2"><b>B′</b><span>B, sonu yürüyüş</span></div>
+    <div class="chip gC"><b>C</b><span>sağa uzan, aç, taç kol</span></div>
+    <div class="chip gF"><b>Final</b><span>aç-kapa, çıkış</span></div>
+  </div>
+  <p class="mirror"><b>Sağ ve sol ayna mantığıyla:</b> ekrana bak ve figürü ayna gibi taklit et. Rehberde “sol kol” dediğimiz, ekranın solunda kalan koldur; sen de sol kolunu kullanırsın. Sırtın seyirciye dönükken (A'nın 5–8. sayımları) yön önemli değil: kalçayı bir yana, sonra öbür yana salla.</p>
+</header>
+
+<section class="band stage" id="sahne" aria-label="Pratik sahnesi">
+  <div class="wrap sg">
+    <div class="fig"><svg id="dancer" class="dz" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dansçı figürü, o anki sayımın pozunda"></svg></div>
+    <div>
+      <div class="where"><span id="where"></span><span id="vt"></span></div>
+      <div class="countrow"><span id="cnt" class="cnt" aria-live="off">1</span><div><h2 id="mname"></h2><span id="face" class="face"></span></div></div>
+      <p id="cue" class="cue"></p>
+      <p class="next">Sırada: <span id="nxt"></span></p>
+      <div class="ctrls">
+        <button id="prev" class="ic" aria-label="Önceki sayım">‹</button>
+        <button id="play" class="play">Başlat</button>
+        <button id="next" class="ic" aria-label="Sonraki sayım">›</button>
+      </div>
+      <div class="opts">
+        <div class="seg" role="group" aria-label="Hız">
+          <button id="sp50" data-sp="0.5">%50</button><button id="sp75" data-sp="0.75">%75</button><button id="sp100" data-sp="1">%100</button>
+        </div>
+        <label class="sel" for="range">Bölüm <select id="range"></select></label>
+        <label class="chk"><input type="checkbox" id="loop" checked> Döngü</label>
+        <label class="chk"><input type="checkbox" id="snd" checked> Darbuka sesi</label>
+      </div>
+      <p class="keys">Başlatınca önce “5, 6, 7, 8” diye sayar, sonra dans başlar. Boşluk tuşu başlatır ve durdurur; ok tuşları sayım sayım ilerletir. Bir pula basarak o sayıma atla.</p>
+    </div>
+  </div>
+  <div class="wrap belt" id="belt" aria-label="Sayım kemeri: her pul bir sayım"></div>
+</section>
+
+<section class="band wrap sec" id="hareketler">
+  <h2>Hareket sözlüğü</h2>
+  <p class="sub">Dansın tamamı bu 11 hareketten oluşuyor. Önce bunları tek tek, yavaşça öğren; “Sahnede çalış” o hareketin geçtiği 8'liği döngüye alır.</p>
+  <div class="moves" id="moves"></div>
+</section>
+
+<section class="band wrap sec" id="cizelge">
+  <h2>Sayım çizelgesi</h2>
+  <p class="sub">Altı 8'liğin tamamı. Tekrar eden kısımlar yeniden yazılmadı; ezberlerken de böyle düşün: A ile B'yi öğrenince dansın üçte ikisi biter.</p>
+  <div class="sheet" id="sheet"></div>
+</section>
+
+<section class="band wrap sec two">
+  <div>
+    <h2>Çalışma planı</h2>
+    <p class="sub">Yaptıkça işaretle; işaretler bu tarayıcıda kalır.</p>
+    <ol class="plan" id="plan"></ol>
+  </div>
+  <div class="side">
+    <h2>Arkadaşlarınla yaparsan</h2>
+    <p><span class="tag gA">Turuncu kedi</span> Kollar 24 saniye boyunca V şeklinde yukarıda kalır, dizlerle her sayımda yaylanır. Ortadaki dönerken o dönmez.</p>
+    <p><span class="tag gC">Gri kedi</span> Eller göğüste, olduğu yerde hafifçe sağa sola sallanır.</p>
+    <p>Ortadaki rol bu sayfadaki koreografi.</p>
+    <div class="note"><b>Video hakkında.</b> Video yapay zekâyla üretilmiş, kedilerin hareketleri yer yer bulanık. 19. saniyeden sonra gri ve turuncu kedinin birbirinin içinden geçmesi bir üretim hatası, taklit edilecek bir figür değil; final kısmı burada çıkış yürüyüşü olarak yorumlandı. Sayımlar videonun temposundan (≈120 BPM) ve saniyede 8 kare incelemeden çıkarıldı; ellerin tam açısı gibi ayrıntılar yorumdur.</div>
+  </div>
+</section>
+
+<footer class="band wrap">Kaynak video: MeowVerse, Instagram. Figürler ve sayımlar bu rehberin uyarlamasıdır.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const P={
+  kaktus:{la:[100,175],ra:[100,175],ll:[8,4],rl:[8,4]},
+  gogus:{la:[25,-112],ra:[25,-112],ll:[8,4],rl:[8,4]},
+  basUstu:{la:[145,-118],ra:[145,-118],ll:[12,7],rl:[12,7]},
+  yanFirlat:{la:[92,92],ra:[25,-112],ll:[48,40],rl:[2,0]},
+  yanaUzan:{la:[90,92],ra:[25,-112],ll:[18,14],rl:[18,14]},
+  yanaUzanR:{la:[25,-112],ra:[90,92],ll:[18,14],rl:[18,14]},
+  roll:{la:[30,-104],ra:[20,-120],ll:[16,12],rl:[16,12]},
+  yuruL:{la:[18,-30],ra:[18,-30],ll:[35,-25],rl:[4,2]},
+  yuruR:{la:[18,-30],ra:[18,-30],ll:[4,2],rl:[35,-25]},
+  acik:{la:[125,150],ra:[125,150],ll:[14,10],rl:[14,10]},
+  tac:{la:[165,-135],ra:[18,-100],ll:[16,12],rl:[16,12]},
+  cikis:{la:[25,-112],ra:[25,-112],ll:[-12,-4],rl:[26,10]}
+};
+
+const MV={
+  kaktus:{name:'Kaktüs kollar',pose:'kaktus',how:'Kolları yana aç, dirsekleri dik açıyla bük, avuçlar öne baksın; eller kulak hizasında. Dizler yumuşak, her sayımda bir yaylan ve kalçayı sola sağa at.',warn:'Omuzları kulağa kaldırma. Eller yukarıda, omuzlar aşağıda.'},
+  gogus:{name:'Göğüste patiler',pose:'gogus',how:'İki eli göğsün önünde, çenenin altında buluştur. Bilekler hafif kıvrık, kedi patisi gibi.',warn:'Eller göğse yapışmasın, araya bir avuç boşluk bırak.'},
+  don:{name:'Arkanı dön',pose:'gogus',face:'yan',turn:1,how:'Ekranın soluna doğru dönerek sırtını seyirciye ver. Dört sayım arkada kalırsın, sonra aynı yöne dönmeye devam ederek öne gelirsin: iki parçada tam tur.',warn:'Öne gelirken ters yöne dönme; tur hep aynı yöne.'},
+  salla:{name:'Arkada kalça salla',pose:'basUstu',face:'arka',how:'Sırtın seyircide, eller başın üstünde. Her sayımda kalçayı bir yana, sonra öbür yana it; üst gövde yerinde kalsın.',warn:'Hareketi dizlerden ver: kalça hangi yana çıkıyorsa karşı diz hafifçe bükülür.'},
+  firlat:{name:'Yana fırlat',pose:'yanFirlat',how:'Öne döndüğün anda sol bacakla yana küçük bir tekme at; sol kol aynı anda omuz hizasında yana fırlasın. Sağ el göğüste kalır.',warn:'Tekme kısa ve şık olsun, diz hizasını geçmesin.'},
+  uzan:{name:'Yana uzan',pose:'yanaUzan',how:'Kol yanda uzanık kalır, ayaklar omuz genişliğinden açık. Kalçayı kolun tersine it; parmak ucu ile kalça zıt yönlere gerilsin. B\'de sol kol, C\'de sağ kol uzanır.',warn:'Kolu düşürme; parmak uçları omuz hizasında kalsın.'},
+  roll:{name:'El yuvarlama ve kalça pop',pose:'roll',how:'Eller göğsün önünde üst üste, birbirinin etrafında küçük daireler çizer. Kalça her sayımda bir yana vurur: sol, sağ, sol, sağ.',warn:'Eller durmadan döner, kalça ise yalnızca sayımda vurur.'},
+  yuru:{name:'Yerinde kedi yürüyüşü',pose:'yuruL',how:'Eller önde gevşek, pati gibi sarkık. Dizleri sırayla hafifçe kaldırıp yerinde minik adımlar at, istersen yarım adım öne ilerle.',warn:'Adımlar küçük kalsın; parmak ucuna basarsan daha kedi gibi olur.'},
+  ackapa:{name:'Aç-kapa',pose:'acik',how:'Eller göğüste, sonra kollar yana ve yukarı açılır: ta-da! C\'de bir kez, finalde iki kez (kapat, aç, kapat, aç).',warn:'Açılırken göğsü hafifçe kaldır, yüzün gülsün.'},
+  tac:{name:'Taç kol',pose:'tac',how:'Sol kol yandan yay çizerek başın üstüne kalkar ve başını çerçeveler; sağ el karnın önünde. Kol yukarıdayken kalça sola sağa sallanır.',warn:'Dirsek kırık değil, yuvarlak olsun.'},
+  cikis:{name:'Çıkış yürüyüşü',pose:'cikis',face:'yan',walk:1,how:'Eller göğüste, kalçayı sallaya sallaya ekranın sağına doğru yürü ve sahneden çık.',warn:'Kalça her adımda adımın tarafına gider.'}
+};
+
+const A=[
+  ['kaktus',-8,'on','kaktus','Kaktüs kollar; dizlerle yaylan, kalça sola'],
+  ['kaktus',8,'on','kaktus','Kalça sağa, eller kulak hizasında'],
+  ['gogus',0,'on','gogus','Eller göğsün önünde buluşur'],
+  ['gogus',0,'yan','don','Ekranın soluna doğru dönmeye başla',1],
+  ['basUstu',-8,'arka','salla','Sırtın seyircide, eller başta; kalça bir yana'],
+  ['basUstu',8,'arka','salla','Kalça öbür yana'],
+  ['basUstu',-8,'arka','salla','Bir yana'],
+  ['basUstu',8,'arka','salla','Öbür yana, dönüşe hazırlan']
+];
+const Bh=[
+  ['gogus',0,'yan','don','Aynı yöne dönmeye devam et, öne gel',2],
+  ['yanFirlat',6,'on','firlat','Sol bacak yana tekme, sol kol yana fırlar'],
+  ['yanaUzan',10,'on','uzan','Sol kol yanda; kalçayı sağa it'],
+  ['yanaUzan',3,'on','uzan','Kolu tut, kalça ortaya döner']
+];
+const B=Bh.concat([
+  ['roll',-10,'on','roll','Eller göğüste döner; kalça sola'],
+  ['roll',10,'on','roll','Kalça sağa'],
+  ['roll',-10,'on','roll','Kalça sola'],
+  ['roll',10,'on','roll','Kalça sağa; sayımın sonunda kollar açılmaya başlar']
+]);
+const B2=Bh.concat([
+  ['yuruL',0,'on','yuru','Patiler önde; yerinde kedi yürüyüşü, sol diz'],
+  ['yuruR',0,'on','yuru','Sağ diz'],
+  ['yuruL',0,'on','yuru','Sol diz, yarım adım öne'],
+  ['yuruR',0,'on','yuru','Sağ diz']
+]);
+const C=[
+  ['yanaUzanR',-8,'on','uzan','Bu kez sağ kol sağa uzanır, geniş duruş'],
+  ['yanaUzanR',-3,'on','uzan','Kolu tut, kalça sola'],
+  ['gogus',0,'on','gogus','Eller göğse döner'],
+  ['acik',0,'on','ackapa','Kollar iki yana açılır'],
+  ['roll',-10,'on','roll','Eller göğüste, kalça sola'],
+  ['tac',8,'on','tac','Sol kol yay çizip başın üstüne: taç'],
+  ['tac',-8,'on','tac','Taç kol yukarıda, kalça sola'],
+  ['tac',8,'on','tac','Kalça sağa']
+];
+const F=[
+  ['gogus',0,'on','ackapa','Eller göğüste: kapat'],
+  ['acik',0,'on','ackapa','Aç! Ta-da'],
+  ['gogus',0,'on','ackapa','Kapat'],
+  ['acik',0,'on','ackapa','Aç!'],
+  ['tac',-8,'on','tac','Sol kol yukarı, kalça sola'],
+  ['gogus',8,'on','gogus','Eller göğse, kalça sağa'],
+  ['cikis',6,'yan','cikis','Kalçayı sallayarak ekranın sağına yürü',3],
+  ['cikis',-6,'yan','cikis','Yürüyerek çık',3]
+];
+const E=[
+  {g:'A',c:'gA',t:0,n:A},{g:'B',c:'gB',t:4,n:B},{g:'A',c:'gA',t:8,n:A,same:"8'lik 1'in aynısı (A)."},
+  {g:'B′',c:'gB2',t:12,n:B2,from:4,same:"1–4: B ile aynı."},{g:'C',c:'gC',t:16,n:C},{g:'Final',c:'gF',t:20,n:F}
+];
+const ALL=E.flatMap(e=>e.n);
+const FACE={on:'Yüzün seyircide',arka:'Sırtın seyircide',yan:'Dönüşte, yandan'};
+const tm=s=>'0:'+String(s).padStart(2,'0');
+
+function pt(x,y,deg,len,s){const r=deg*Math.PI/180;return[x+s*Math.sin(r)*len,y+Math.cos(r)*len]}
+function fig(p){
+  const sx=120,sy=100,hx=120+p.hip,hy=178,o=[];
+  o.push('<ellipse cx="120" cy="272" rx="78" ry="13" class="fl"/>');
+  if(p.turn===1)o.push('<path class="ar" d="M120 285A78 13 0 0 1 42 272A78 13 0 0 1 112 259.1"/>');
+  if(p.turn===2)o.push('<path class="ar" d="M120 259A78 13 0 0 1 198 272A78 13 0 0 1 128 284.9"/>');
+  if(p.turn===3)o.push('<path class="ar" d="M140 292L214 292"/>');
+  for(const[k,s]of[['ll',-1],['rl',1]]){const a=p[k],x=hx+s*12,[kx,ky]=pt(x,hy,a[0],44,s),[fx,fy]=pt(kx,ky,a[1],42,s);o.push(`<path class="lb" d="M${x} ${hy}L${kx} ${ky}L${fx} ${fy}"/>`)}
+  o.push(`<line class="tr" x1="${hx}" y1="${hy-6}" x2="${sx}" y2="${sy+8}"/><line class="sh" x1="${sx-22}" y1="${sy}" x2="${sx+22}" y2="${sy}"/><line class="nk" x1="${sx}" y1="80" x2="${sx}" y2="${sy}"/>`);
+  for(let i=-3;i<=3;i++)o.push(`<circle class="cn" cx="${hx+i*6.6}" cy="${hy+3+i*i*.4}" r="3.6"/>`);
+  for(const[k,s]of[['la',-1],['ra',1]]){const a=p[k],x=sx+s*22,[ex,ey]=pt(x,sy,a[0],36,s),[wx,wy]=pt(ex,ey,a[1],32,s);o.push(`<path class="lb" d="M${x} ${sy}L${ex} ${ey}L${wx} ${wy}"/><circle class="hd" cx="${wx}" cy="${wy}" r="7"/>`)}
+  o.push(`<circle class="hd" cx="${sx}" cy="44" r="8"/><circle class="hd" cx="${sx}" cy="66" r="19"/>`);
+  if(p.face==='on')o.push(`<circle class="fc" cx="${sx-6.5}" cy="64" r="2.5"/><circle class="fc" cx="${sx+6.5}" cy="64" r="2.5"/><path class="sm" d="M${sx-5} 71Q${sx} 75 ${sx+5} 71"/>`);
+  if(p.face==='yan'){const l=p.look;o.push(`<circle class="fc" cx="${sx+l*4}" cy="64" r="2.5"/><circle class="fc" cx="${sx+l*12}" cy="64" r="2.5"/><path class="sm" d="M${sx+l*6} 72Q${sx+l*10} 74 ${sx+l*13} 71"/>`)}
+  return o.join('');
+}
+function poseOf(s){const b=P[s[0]],t=s[5]||0;return{la:[...b.la],ra:[...b.ra],ll:[...b.ll],rl:[...b.rl],hip:s[1],face:s[2],turn:t,look:t===1?-1:1}}
+
+const svg=$('#dancer');let cur=null,raf=0;
+function mix(a,b,e){const o={...b};for(const k of['la','ra','ll','rl'])o[k]=[a[k][0]+(b[k][0]-a[k][0])*e,a[k][1]+(b[k][1]-a[k][1])*e];o.hip=a.hip+(b.hip-a.hip)*e;if(e<.5){o.face=a.face;o.look=a.look}return o}
+function setPose(tg,dur){
+  cancelAnimationFrame(raf);
+  if(!cur||reduce||dur<=0){cur=tg;svg.innerHTML=fig(tg);return}
+  const from=cur,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-((2-2*k)**2)/2;cur=k<1?mix(from,tg,e):tg;svg.innerHTML=fig(cur);if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+
+const belt=$('#belt');
+belt.innerHTML=E.map((e,k)=>`<div class="row"><div class="rl"><b>${e.g==='Final'?'F':e.g}</b><span>8'lik ${k+1}<small>${tm(e.t)}–${tm(e.t+4)}</small></span></div><div class="coins">${e.n.map((s,c)=>`<button class="coin" data-i="${k*8+c}" aria-label="8'lik ${k+1}, sayım ${c+1}: ${MV[s[3]].name}">${c+1}</button>`).join('')}</div></div>`).join('');
+const coins=[...belt.querySelectorAll('.coin')];
+
+const RG=[['all',"Tüm dans (6 × 8'lik)",0,47],['ab',"A + B (16'lık ana kalıp)",0,15]].concat(E.map((e,k)=>['e'+k,`8'lik ${k+1} · ${e.g}`,k*8,k*8+7]));
+const rangeEl=$('#range');rangeEl.innerHTML=RG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');
+const bounds=()=>{const r=RG.find(x=>x[0]===rangeEl.value)||RG[0];return[r[2],r[3]]};
+
+let shown=0,idx=0,playing=false,timer=0,nextT=0,speed=.75,cin=0,ctx=null,noise=null;
+const iv=()=>500/speed;
+function show(i,anim){
+  shown=i;const k=Math.floor(i/8),c=i%8,e=E[k],s=ALL[i],m=MV[s[3]];
+  $('#cnt').textContent=c+1;$('#mname').textContent=m.name;$('#cue').textContent=s[4];$('#face').textContent=FACE[s[2]];
+  $('#where').textContent=`8'lik ${k+1} / 6 · ${e.g}`;$('#vt').textContent='videoda '+tm(e.t+Math.floor(c/2));
+  const [a,b]=bounds(),j=i<b?i+1:a;$('#nxt').textContent=`${j%8+1} · ${ALL[j][4]}`;
+  coins.forEach((el,n)=>{el.classList.toggle('on',n===i);el.classList.toggle('out',n<a||n>b)});
+  setPose(poseOf(s),anim?Math.min(280,iv()*.6):0);
+}
+function ensureAudio(){try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();const n=Math.floor(ctx.sampleRate*.08);noise=ctx.createBuffer(1,n,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}if(ctx.state==='suspended')ctx.resume()}catch(err){ctx=null}}
+function beat(dum){
+  if(!ctx||!$('#snd').checked)return;
+  try{const t=ctx.currentTime+.005,g=ctx.createGain();g.connect(ctx.destination);
+    if(dum){const o=ctx.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(58,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);o.start(t);o.stop(t+.4)}
+    else{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter();s.buffer=noise;f.type='bandpass';f.frequency.value=3200;f.Q.value=1.2;g.gain.value=.7;s.connect(f);f.connect(g);s.start(t)}
+  }catch(err){}
+}
+function tick(){
+  if(!playing)return;
+  if(cin>0){const n=9-cin;$('#cnt').textContent=n;$('#cue').textContent='Hazırlan, sayıyla gir: 5, 6, 7, 8';beat(n===5);cin--}
+  else{
+    if(idx<0){stop(bounds()[0]);return}
+    show(idx,true);beat(idx%8===0||idx%8===4);
+    const [a,b]=bounds();idx=idx<b?idx+1:($('#loop').checked?a:-1);
+  }
+  nextT+=iv();timer=setTimeout(tick,Math.max(0,nextT-performance.now()));
+}
+function start(){const[a,b]=bounds();if(shown<a||shown>b)shown=a;idx=shown;show(shown,false);ensureAudio();playing=true;cin=4;$('#play').textContent='Durdur';nextT=performance.now();tick()}
+function stop(to){playing=false;clearTimeout(timer);$('#play').textContent='Başlat';show(to===undefined?shown:to,false)}
+function toggle(){playing?stop():start()}
+function step(d){const[a,b]=bounds();let i=shown+d;if(i>b)i=a;if(i<a)i=b;idx=i;show(i,true);if(playing){nextT=performance.now()+iv()}}
+
+$('#play').addEventListener('click',toggle);
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+coins.forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.i,[a,b]=bounds();if(i<a||i>b)rangeEl.value='all';idx=i;show(i,true)}));
+rangeEl.addEventListener('change',()=>{const[a]=bounds();idx=a;show(a,false);save()});
+const segs=[...document.querySelectorAll('.seg button')];
+function setSpeed(v){speed=v;segs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sp===v)))}
+segs.forEach(b=>b.addEventListener('click',()=>{setSpeed(+b.dataset.sp);save()}));
+document.addEventListener('keydown',e=>{
+  const tg=e.target.tagName;if(tg==='SELECT'||tg==='INPUT'||tg==='TEXTAREA')return;
+  if(e.code==='Space'&&tg!=='BUTTON'){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+});
+
+const where=id=>{const ks=[];E.forEach((e,k)=>{if(e.n.some(s=>s[3]===id))ks.push(k+1)});return ks};
+$('#moves').innerHTML=Object.entries(MV).map(([id,m])=>{
+  const p=poseOf([m.pose,0,m.face||'on',id,'',m.turn||(m.walk?3:0)]);
+  return `<article class="mv"><div class="mini"><svg class="dz" viewBox="0 0 240 300" aria-hidden="true">${fig(p)}</svg></div><div><h3>${m.name}</h3><div class="wh">Geçtiği yer: 8'lik ${where(id).join(', ')}</div><p>${m.how}</p><p class="warn"><b>Dikkat:</b> ${m.warn}</p><button class="go" data-m="${id}">Sahnede çalış</button></div></article>`;
+}).join('');
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{
+  const i=ALL.findIndex(s=>s[3]===b.dataset.m);if(i<0)return;
+  if(playing)stop();rangeEl.value='e'+Math.floor(i/8);idx=i;show(i,false);
+  $('#sahne').scrollIntoView({behavior:reduce?'auto':'smooth'});
+}));
+
+$('#sheet').innerHTML=E.map((e,k)=>{
+  const list=e.same&&!e.from?'':`<ol>${e.n.map((s,c)=>c<(e.from||0)?'':`<li><b>${c+1}</b><span>${s[4]}</span></li>`).join('')}</ol>`;
+  return `<div class="blk"><h3><span class="tag ${e.c}">${e.g}</span>8'lik ${k+1}<small>videoda ${tm(e.t)}–${tm(e.t+4)}</small></h3>${e.same?`<p class="same">${e.same}</p>`:''}${list}</div>`;
+}).join('');
+
+const PLAN=[
+  'Sözlükteki 11 hareketi tek tek dene, her birini aynada 4–5 kez tekrarla.',
+  "A'yı (8'lik 1) %50 hızda döngüye al ve sayımları yüksek sesle say.",
+  "B'yi çalış, sonra “A + B (16'lık ana kalıp)” bölümünü seçip ikisini birleştir.",
+  "B′ farkını ekle: 5–8'de el yuvarlama yerine yerinde yürüyüş.",
+  "C ile Final'i ayrı ayrı çalış, sonra arka arkaya bağla.",
+  'Tüm dansı %75 hızda iki kez, sonra %100 hızda yap.',
+  "Videoyu sesli aç ve müzikle yap; 8'lik başlarını (0:00, 0:04, 0:08…) yakala."
+];
+let st={};try{st=JSON.parse(localStorage.getItem('kediDansi')||'{}')||{}}catch(err){st={}}
+function save(){try{st.sp=speed;st.rg=rangeEl.value;localStorage.setItem('kediDansi',JSON.stringify(st))}catch(err){}}
+const plan=$('#plan');
+plan.innerHTML=PLAN.map((t,i)=>`<li class="${st['p'+i]?'done':''}"><input type="checkbox" id="pl${i}" ${st['p'+i]?'checked':''}><label for="pl${i}">${t}</label></li>`).join('');
+plan.querySelectorAll('input').forEach((c,i)=>c.addEventListener('change',()=>{st['p'+i]=c.checked;c.parentElement.classList.toggle('done',c.checked);save()}));
+
+setSpeed([.5,.75,1].includes(st.sp)?st.sp:.75);
+if(RG.some(r=>r[0]===st.rg))rangeEl.value=st.rg;
+show(bounds()[0],false);
+}
+</script>
+</body>
+</html>
